@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页 - 2027</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .profile {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border: 5px solid #f0f0f0;
+        }
+        
+        .profile h2 {
+            color: #2575fc;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .profile p {
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            margin-top: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item i {
+            width: 30px;
+            color: #2575fc;
+        }
+        
+        .calendar-section {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-header h2 {
+            color: #2575fc;
+        }
+        
+        .year-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .year-selector button {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .year-selector button:hover {
+            background: #1a5fd8;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .month-calendar {
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .month-calendar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .month-calendar.current {
+            border: 2px solid #2575fc;
+            background-color: #f8fbff;
+        }
+        
+        .month-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2575fc;
+            font-size: 1.1rem;
+        }
+        
+        .weekdays, .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .weekday {
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .day {
+            text-align: center;
+            padding: 5px;
+            font-size: 0.85rem;
+            border-radius: 3px;
+            cursor: default;
+        }
+        
+        .day.other-month {
+            color: #ccc;
+        }
+        
+        .day.today {
+            background-color: #2575fc;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .day.weekend {
+            color: #ff6b6b;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .calendar-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>我的个人主页</h1>
+            <p>欢迎来到我的世界 - 探索2027年的每一天</p>
+        </header>
+        
+        <div class="content">
+            <div class="profile">
+                <img src="https://via.placeholder.com/150" alt="个人头像" class="profile-img">
+                <h2>关于我</h2>
+                <p>你好！我是一名充满热情的前端开发者，热爱创造美观且实用的网页应用。我相信技术能够改变世界，让生活变得更美好。</p>
+                <p>在我的空闲时间，我喜欢阅读、旅行和摄影。通过镜头记录生活中的美好瞬间是我最大的乐趣之一。</p>
+                
+                <div class="contact-info">
+                    <h3>联系我</h3>
+                    <div class="contact-item">
+                        <i>📧</i>
+                        <span>email@example.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>📱</i>
+                        <span>+86 138 0000 0000</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>🏠</i>
+                        <span>中国，北京</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <h2>2027年日历</h2>
+                    <div class="year-selector">
+                        <button id="prev-year">← 上一年</button>
+                        <span id="current-year">2027</span>
+                        <button id="next-year">下一年 →</button>
+                    </div>
+                </div>
+                
+                <div class="calendar-grid" id="calendar-container">
+                    <!-- 日历将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2027 我的个人主页 | 设计制作：前端开发者</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const calendarContainer = document.getElementById('calendar-container');
+            const currentYearElement = document.getElementById('current-year');
+            const prevYearButton = document.getElementById('prev-year');
+            const nextYearButton = document.getElementById('next-year');
+            
+            let currentYear = 2027;
+            
+            // 初始化日历
+            renderCalendar(currentYear);
+            
+            // 上一年按钮事件
+            prevYearButton.addEventListener('click', function() {
+                currentYear--;
+                renderCalendar(currentYear);
+            });
+            
+            // 下一年按钮事件
+            nextYearButton.addEventListener('click', function() {
+                currentYear++;
+                renderCalendar(currentYear);
+            });
+            
+            // 渲染日历函数
+            function renderCalendar(year) {
+                currentYearElement.textContent = year;
+                calendarContainer.innerHTML = '';
+                
+                const months = [
+                    '一月', '二月', '三月', '四月', '五月', '六月',
+                    '七月', '八月', '九月', '十月', '十一月', '十二月'
+                ];
+                
+                const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
+                
+                // 获取当前日期
+                const today = new Date();
+                const currentMonth = today.getMonth();
+                const currentDate = today.getDate();
+                const currentYearNow = today.getFullYear();
+                
+                months.forEach((monthName, monthIndex) => {
+                    const monthCalendar = document.createElement('div');
+                    monthCalendar.className = 'month-calendar';
+                    
+                    // 如果是当前月份，添加特殊样式
+                    if (monthIndex === currentMonth && year === currentYearNow) {
+                        monthCalendar.classList.add('current');
+                    }
+                    
+                    // 月份标题
+                    const monthTitle = document.createElement('div');
+                    monthTitle.className = 'month-title';
+                    monthTitle.textContent = `${monthName} ${year}`;
+                    monthCalendar.appendChild(monthTitle);
+                    
+                    // 星期标题
+                    const weekdaysRow = document.createElement('div');
+                    weekdaysRow.className = 'weekdays';
+                    weekdays.forEach(weekday => {
+                        const weekdayElement = document.createElement('div');
+                        weekdayElement.className = 'weekday';
+                        weekdayElement.textContent = weekday;
+                        weekdaysRow.appendChild(weekdayElement);
+                    });
+                    monthCalendar.appendChild(weekdaysRow);
+                    
+                    // 日期网格
+                    const daysGrid = document.createElement('div');
+                    daysGrid.className = 'days';
+                    
+                    // 获取该月的第一天是星期几
+                    const firstDay = new Date(year, monthIndex, 1).getDay();
+                    
+                    // 获取该月的天数
+                    const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+                    
+                    // 填充上个月的日期
+                    for (let i = 0; i < firstDay; i++) {
+                        const dayElement = document.createElement('div');
+                        dayElement.className = 'day other-month';
+                        // 计算上个月的最后几天
+                        const prevMonthDays = new Date(year, monthIndex, 0).getDate();
+                        dayElement.textContent = prevMonthDays - firstDay + i + 1;
+                        daysGrid.appendChild(dayElement);
+                    }
+                    
+                    // 填充当前月的日期
+                    for (let day = 1; day <= daysInMonth; day++) {
+                        const dayElement = document.createElement('div');
+                        dayElement.className = 'day';
+                        
+                        // 检查是否是周末
+                        const dayOfWeek = new Date(year, monthIndex, day).getDay();
+                        if (dayOfWeek === 0 || dayOfWeek === 6) {
+                            dayElement.classList.add('weekend');
+                        }
+                        
+                        // 检查是否是今天
+                        if (day === currentDate && monthIndex === currentMonth && year === currentYearNow) {
+                            dayElement.classList.add('today');
+                        }
+                        
+                        dayElement.textContent = day;
+                        daysGrid.appendChild(dayElement);
+                    }
+                    
+                    // 计算还需要填充多少下个月的日期
+                    const totalCells = 42; // 6行 * 7列
+                    const remainingCells = totalCells - (firstDay + daysInMonth);
+                    
+                    // 填充下个月的日期
+                    for (let i = 1; i <= remainingCells; i++) {
+                        const dayElement = document.createElement('div');
+                        dayElement.className = 'day other-month';
+                        dayElement.textContent = i;
+                        daysGrid.appendChild(dayElement);
+                    }
+                    
+                    monthCalendar.appendChild(daysGrid);
+                    calendarContainer.appendChild(monthCalendar);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
